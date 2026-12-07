@@ -1,0 +1,1360 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #e6f4dc, #fdf6e3, #d6eddc, #f3e4c2);
+  background-size: 400% 400%;
+  animation: gradasi 12s ease infinite;
+  color: #4a3b5c;
+  overflow-x: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes gradasi {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== Latar belakang apotek herbal ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(150, 215, 140, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 215, 130, 0.35), transparent 45%),
+    radial-gradient(circle at 60% 15%, rgba(120, 190, 160, 0.25), transparent 35%);
+  animation: cahaya 16s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(90, 120, 70, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes cahaya {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(3%, -2%) scale(1.08);
+  }
+}
+
+@keyframes ayun {
+  from {
+    margin-left: -14px;
+  }
+
+  to {
+    margin-left: 14px;
+  }
+}
+
+/* ===== Latar belakang ===== */
+#bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating {
+  position: absolute;
+  bottom: -60px;
+  font-size: 26px;
+  opacity: 0.7;
+  animation: naik linear forwards;
+}
+
+.floating.daun {
+  animation: naik linear forwards, ayun 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes naik {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Layout ===== */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  color: #e0457b;
+  text-shadow: 2px 3px 0 #fff;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.title span {
+  color: #7a4ad8;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.subtitle {
+  margin: 8px 0 16px;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+}
+
+.name-box input {
+  width: 100%;
+  max-width: 320px;
+  padding: 11px 18px;
+  border: 3px dashed #ff9ac1;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  font-family: inherit;
+  text-align: center;
+  color: #4a3b5c;
+  outline: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.name-box input:focus {
+  transform: scale(1.04);
+  border-color: #7a4ad8;
+}
+
+/* ===== Laboratorium / dapur ===== */
+.lab {
+  position: relative;
+  margin: 20px auto 8px;
+  padding: 18px 14px 20px;
+  max-width: 540px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(122, 74, 216, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Bicara */
+.character-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.speech {
+  position: relative;
+  background: #fff;
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  animation: melayang 2s ease-in-out infinite;
+  max-width: 90%;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 10px solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+}
+
+@keyframes melayang {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Karakter */
+.character {
+  font-size: clamp(60px, 14vw, 96px);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  animation: napas 3s ease-in-out infinite;
+  transition: transform 0.3s;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.15));
+}
+
+.character:hover {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.character.sakit {
+  animation: lemas 2s ease-in-out infinite;
+}
+
+.character.mengendus {
+  animation: mengendus 0.6s ease-in-out infinite;
+}
+
+.character.girang {
+  animation: lompat 0.6s ease-in-out infinite;
+}
+
+.character.sehat {
+  animation: menari 1s ease-in-out infinite;
+}
+
+.character.goyang {
+  animation: goyang 0.5s ease-in-out 4;
+}
+
+@keyframes napas {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes lemas {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg) translateY(4px);
+  }
+}
+
+@keyframes mengendus {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+
+  50% {
+    transform: translateX(4px) scale(1.05);
+  }
+}
+
+@keyframes lompat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-26px) scale(1.1);
+  }
+}
+
+@keyframes menari {
+  0% {
+    transform: rotate(-12deg);
+  }
+
+  50% {
+    transform: rotate(12deg) translateY(-8px);
+  }
+
+  100% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes goyang {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-10px) rotate(-8deg);
+  }
+
+  75% {
+    transform: translateX(10px) rotate(8deg);
+  }
+}
+
+/* ===== Dapur ===== */
+.kitchen {
+  position: relative;
+  width: min(70vw, 300px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+
+/* Uap */
+.steam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -70px;
+  height: 130px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.puff {
+  position: absolute;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%);
+  filter: blur(2px);
+  animation: puff 2.3s ease-out forwards;
+}
+
+@keyframes puff {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateY(-120px) translateX(14px) scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Panci */
+.pot {
+  position: relative;
+  width: 62%;
+  aspect-ratio: 1 / 0.9;
+  z-index: 2;
+  margin-bottom: -14px;
+  touch-action: none;
+}
+
+.pot-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  bottom: 0;
+  overflow: hidden;
+  background: linear-gradient(90deg, #4b4656, #9a93ab 35%, #6a6478 70%, #3f3a4d);
+  border-radius: 10% 10% 48% 48% / 8% 8% 28% 28%;
+  box-shadow:
+    inset -10px 0 14px rgba(0, 0, 0, 0.25),
+    inset 8px 0 12px rgba(255, 255, 255, 0.12),
+    0 12px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.pot-rim {
+  position: absolute;
+  top: 4%;
+  left: -5%;
+  width: 110%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #e2dded, #8a8497 60%, #4b4656);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+}
+
+.pot-handle {
+  position: absolute;
+  top: 26%;
+  width: 16%;
+  height: 12%;
+  background: #3f3a4d;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.pot-handle.kiri {
+  left: -13%;
+}
+
+.pot-handle.kanan {
+  right: -13%;
+}
+
+/* Cairan dalam panci */
+.pot-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--level, 30%);
+  background: var(--liq, #f4e3b6);
+  transition: height 0.6s ease, background 1.2s ease;
+  overflow: hidden;
+}
+
+.pot-liquid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.18));
+}
+
+.pot-liquid::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -5%;
+  right: -5%;
+  height: 16px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  z-index: 2;
+  animation: riak 3s ease-in-out infinite;
+}
+
+.pot-liquid.aduk::before {
+  animation: aduk 0.25s ease-in-out infinite;
+}
+
+@keyframes riak {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes aduk {
+  0%, 100% {
+    transform: translateX(-4px) scaleX(1.05);
+  }
+
+  50% {
+    transform: translateX(4px) scaleX(0.97);
+  }
+}
+
+.pot.aktif .pot-liquid,
+.kitchen.heat-1 .pot-liquid,
+.kitchen.heat-2 .pot-liquid,
+.kitchen.heat-3 .pot-liquid {
+  filter: saturate(1.1);
+}
+
+/* Gelembung */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25));
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.7);
+  animation: bubbleNaik var(--dur, 1.2s) ease-in forwards;
+}
+
+@keyframes bubbleNaik {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translateY(calc(-1 * var(--naik, 140px))) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Sendok pengaduk */
+.ladle {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  font-size: clamp(26px, 9vw, 40px);
+  transform: rotate(-35deg);
+  transition: transform 0.2s, top 0.1s, left 0.1s, right 0.1s;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+/* Kompor */
+.stove {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  border-radius: 22px;
+  background: linear-gradient(#4a4a55, #202028);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.12),
+    0 10px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.stove::after {
+  content: "";
+  position: absolute;
+  inset: 8px 12px;
+  border-radius: 14px;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(0, 0, 0, 0.35) 14px 16px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.burner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  height: 44%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #1a1a1f 55%, #0f0f12);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.4s;
+  z-index: 1;
+}
+
+.kitchen.heat-1 .burner {
+  box-shadow: 0 0 12px 3px rgba(255, 140, 0, 0.6), inset 0 2px 6px rgba(0, 0, 0, .6);
+}
+
+.kitchen.heat-2 .burner {
+  box-shadow: 0 0 18px 6px rgba(255, 90, 0, 0.75), inset 0 2px 6px rgba(0, 0, 0, .6);
+}
+
+.kitchen.heat-3 .burner {
+  box-shadow: 0 0 26px 10px rgba(255, 50, 0, 0.9), inset 0 2px 6px rgba(0, 0, 0, .6);
+}
+
+/* Nyala api */
+.flames {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: -6px;
+  height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flames span {
+  display: block;
+  width: 18%;
+  max-width: 26px;
+  height: 40px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(ellipse at 50% 90%, #fffbe0 0%, #ffd23f 35%, #ff7a00 65%, rgba(255, 60, 0, 0) 100%);
+  opacity: 0;
+  transform-origin: bottom center;
+  transition: opacity 0.4s, height 0.4s;
+  filter: blur(1px);
+}
+
+.flames span:nth-child(odd) {
+  height: 48px;
+}
+
+.flames span:nth-child(even) {
+  height: 36px;
+}
+
+.kitchen.heat-1 .flames span:nth-child(-n+2),
+.kitchen.heat-2 .flames span:nth-child(-n+4),
+.kitchen.heat-3 .flames span {
+  opacity: 0.95;
+  animation: nyala 0.22s ease-in-out infinite alternate;
+}
+
+.kitchen.heat-2 .flames span,
+.kitchen.heat-3 .flames span {
+  height: 58px;
+}
+
+.kitchen.heat-3 .flames span {
+  height: 74px;
+}
+
+.kitchen.heat-1 .flames span:nth-child(2),
+.kitchen.heat-2 .flames span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.kitchen.heat-1 .flames span:nth-child(3),
+.kitchen.heat-2 .flames span:nth-child(3),
+.kitchen.heat-3 .flames span:nth-child(3) {
+  animation-delay: 0.05s;
+}
+
+.kitchen.heat-3 .flames span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.kitchen.heat-3 .flames span:nth-child(5) {
+  animation-delay: 0.08s;
+}
+
+@keyframes nyala {
+  from {
+    transform: scaleX(0.9) scaleY(0.95) skewX(-3deg);
+  }
+
+  to {
+    transform: scaleX(1.08) scaleY(1.12) skewX(3deg);
+  }
+}
+
+/* Tombol kompor */
+.knob {
+  position: absolute;
+  right: 9%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5f5f8, #9a9aa8 60%, #50505c);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transform: rotate(-135deg);
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  z-index: 2;
+}
+
+.knob:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+.knob-mark {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 3px;
+  height: 10px;
+  background: #222;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.heat-label {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  padding: 3px 12px;
+  border-radius: 14px;
+}
+
+/* Progres */
+.progress {
+  width: min(80%, 280px);
+  height: 10px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7bd389, #ffd166, #ff7eb6);
+  transition: width 0.2s;
+}
+
+.pot-contents {
+  font-size: 0.9rem;
+  min-height: 1.3em;
+  margin-top: 2px;
+}
+
+/* ===== Status & tip ===== */
+.status {
+  margin: 12px 0 4px;
+  font-weight: bold;
+  min-height: 1.4em;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+.tip {
+  font-size: 0.82rem;
+  opacity: 0.85;
+  margin: 0 auto 6px;
+  max-width: 540px;
+}
+
+/* ===== Bahan ===== */
+.ingredients-title {
+  margin: 14px 0 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.ingredient {
+  position: relative;
+  padding: 12px 6px;
+  border: none;
+  border-radius: 20px;
+  background: #fff;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  cursor: pointer;
+  box-shadow: 0 5px 0 #d9c7ff;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.ingredient span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #6c5a86;
+  margin-top: 2px;
+}
+
+.ingredient:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.ingredient:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d9c7ff;
+}
+
+.ingredient.dipilih {
+  background: #d9ffe6;
+  box-shadow: 0 5px 0 #7bd389;
+  animation: pop 0.4s ease;
+}
+
+.ingredient.dipilih::after {
+  content: "✔";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4cc26a;
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 20px;
+}
+
+.ingredient.ditarik {
+  opacity: 0.4;
+  transform: scale(0.9);
+}
+
+.ghost {
+  position: fixed !important;
+  z-index: 50;
+  width: 84px;
+  margin: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.2) rotate(-6deg) !important;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.25) !important;
+  animation: none !important;
+}
+
+.pot.target .pot-body {
+  box-shadow: 0 0 0 6px #ffd166, 0 0 26px #ffd166;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== Tombol ===== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+  touch-action: manipulation;
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.btn:disabled {
+  background: #c8c2d6 !important;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-main {
+  background: linear-gradient(135deg, #ff8a3d, #ff4d6d);
+}
+
+.btn-minum {
+  background: linear-gradient(135deg, #4cc26a, #58d8c0);
+  animation: denyut 1.2s ease-in-out infinite;
+}
+
+.btn-minum:disabled {
+  animation: none;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: #7a4ad8;
+  box-shadow: 0 6px 0 #d9c7ff;
+}
+
+@keyframes denyut {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* ===== Kartu pesan ===== */
+.message-card {
+  margin: 26px auto 0;
+  max-width: 480px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  border: 4px dashed #ffb3d1;
+  box-shadow: 0 12px 30px rgba(224, 69, 123, 0.2);
+  animation: muncul 0.8s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.message-card[hidden] {
+  display: none;
+}
+
+.message-card h2 {
+  color: #e0457b;
+  margin-bottom: 10px;
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+}
+
+.message-card p {
+  line-height: 1.6;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+}
+
+.message-card .signature {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #7a4ad8;
+  font-size: 0.9rem;
+}
+
+@keyframes muncul {
+  from {
+    transform: scale(0.5) rotate(-6deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* ===== Confetti & emoji meledak ===== */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  animation: jatuh linear forwards;
+}
+
+@keyframes jatuh {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+.kilau-item {
+  position: fixed;
+  pointer-events: none;
+  z-index: 8;
+  animation: kilau 1s ease-out forwards;
+}
+
+@keyframes kilau {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.4) rotate(180deg) translateY(-40px);
+    opacity: 0;
+  }
+}
+
+/* ===== Hiasan buah (pelengkap di atas panci) ===== */
+.hiasan {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hiasan-item {
+  font-size: clamp(20px, 6vw, 28px);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+  animation: jatuhHias 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.hiasan-item.pergi {
+  animation: pergiHias 0.3s ease-in forwards;
+}
+
+@keyframes jatuhHias {
+  0% {
+    transform: translateY(-40px) scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes pergiHias {
+  to {
+    transform: translateY(-30px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.ingredient.buah {
+  background: #fff7ee;
+  box-shadow: 0 5px 0 #ffc9a0;
+}
+
+.ingredient.buah.dipilih {
+  background: #fff0d9;
+  box-shadow: 0 5px 0 #ff9a4d;
+}
+
+.buah-list {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 360px;
+}
+
+/* ===== Panduan campuran ===== */
+.panduan {
+  max-width: 540px;
+  margin: 12px auto 0;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.panduan summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #7a4ad8;
+  text-align: center;
+  list-style-position: inside;
+}
+
+.langkah {
+  margin: 10px 0 8px 20px;
+  line-height: 1.6;
+}
+
+.judul-kecil {
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+.daftar-campuran {
+  list-style: none;
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.daftar-campuran li {
+  padding: 6px 10px;
+  background: #fff;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+@media (min-width: 600px) {
+  .daftar-campuran {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Penjelasan ramuan ===== */
+.penjelasan {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.penjelasan h3 {
+  font-size: 1rem;
+  color: #7a4ad8;
+  margin-bottom: 6px;
+}
+
+.penjelasan ul {
+  margin: 0 0 8px 18px;
+}
+
+.penjelasan li {
+  margin-bottom: 4px;
+}
+
+.penjelasan .catatan {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+/* ===== Sentuhan & hover ===== */
+@media (hover: none) {
+
+  .ingredient:hover,
+  .btn:hover:not(:disabled),
+  .character:hover {
+    transform: none;
+  }
+
+  .ingredient:active {
+    transform: scale(0.94);
+  }
+}
+
+/* ===== Tablet & desktop ===== */
+@media (min-width: 600px) {
+  .container {
+    max-width: 760px;
+  }
+
+  .lab {
+    padding: 26px 24px 24px;
+  }
+
+  .ingredients {
+    grid-template-columns: repeat(8, 1fr);
+    max-width: 680px;
+  }
+
+  .ingredients#rempah-list {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 420px;
+  }
+
+  .kitchen {
+    width: min(56vw, 320px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 920px;
+    padding-top: 40px;
+  }
+
+  .ingredients {
+    max-width: 780px;
+  }
+
+  .ingredients#rempah-list {
+    max-width: 500px;
+  }
+
+  .lab {
+    max-width: 640px;
+  }
+
+  .kitchen {
+    width: 340px;
+  }
+
+  .character {
+    font-size: 110px;
+  }
+
+  .btn {
+    padding: 14px 26px;
+    font-size: 1.05rem;
+  }
+}
+
+/* ===== HP kecil ===== */
+@media (max-width: 380px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .kitchen {
+    width: 72vw;
+  }
+
+  .ingredients {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .ingredient {
+    padding: 10px 4px;
+  }
+
+  .ingredient span {
+    font-size: 0.68rem;
+  }
+
+  .btn {
+    padding: 11px 16px;
+    font-size: 0.92rem;
+  }
+}
+
+/* ===== Landscape (HP dimiringkan) ===== */
+@media (max-height: 560px) and (orientation: landscape) {
+  .container {
+    padding-top: 12px;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    margin: 2px 0 8px;
+  }
+
+  .lab {
+    margin-top: 10px;
+    padding: 12px;
+  }
+
+  .kitchen {
+    width: 200px;
+    margin-top: 0;
+  }
+
+  .character {
+    font-size: 56px;
+  }
+
+  .ingredients {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .message-card {
+    margin-top: 14px;
+    padding: 14px;
+  }
+}
+
+/* ===== Bahan ramuan: selalu di tengah di semua ukuran layar ===== */
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.ingredients .ingredient {
+  flex: 0 0 auto;
+  width: clamp(76px, 22vw, 104px);
+}
+
+@media (min-width: 600px) {
+  .ingredients {
+    max-width: 600px;
+    gap: 16px;
+  }
+
+  .ingredients .ingredient {
+    width: 112px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ingredients {
+    max-width: 680px;
+    gap: 20px;
+  }
+
+  .ingredients .ingredient {
+    width: 124px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ingredients {
+    gap: 8px;
+  }
+
+  .ingredients .ingredient {
+    width: 72px;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .ingredients .ingredient {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

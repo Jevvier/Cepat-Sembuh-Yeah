@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#d7c8ff">
+    <meta name="description"
+      content="Kartu ucapan interaktif semoga cepat sembuh, masak ramuan dari temulawak, jahe, kunyit, dan madu">
+    <title>Cepat Sembuh ya!</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <div id="bg-layer"></div>
+
+    <main class="container">
+      <h1 class="title">Cepat Sembuh, <span id="nama-tampil">"Ketik Nama Kamu di Kolom Bawah"</span>!
+        💖</h1>
+      <p class="subtitle">Yuk racik jamu hangat dari bahan-bahan alami!</p>
+
+      <div class="name-box">
+        <input type="text" id="nama" placeholder="Tulis namamu di sini..."
+          maxlength="20" autocomplete="off">
+      </div>
+
+      <section class="lab">
+
+        <div class="character-wrap">
+          <div class="speech" id="bubble-bicara">Hatchuu! 🤧 Aku lemas...</div>
+          <div class="character" id="karakter">🐻</div>
+        </div>
+
+        <!-- DAPUR: panci + kompor -->
+        <div class="kitchen heat-0" id="dapur">
+          <div class="steam" id="uap"></div>
+
+          <div class="pot" id="panci" aria-label="Panci ramuan">
+            <div class="pot-handle kiri"></div>
+            <div class="pot-handle kanan"></div>
+            <div class="pot-body" id="badan">
+              <div class="pot-liquid" id="cairan">
+                <div class="bubbles" id="gelembung"></div>
+              </div>
+              <div class="ladle" id="sendok">🥄</div>
+            </div>
+            <div class="pot-rim"></div>
+          </div>
+
+          <div class="stove" id="kompor">
+            <div class="flames">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="burner"></div>
+            <button class="knob" id="knob" aria-label="Putar api kompor">
+              <span class="knob-mark"></span>
+            </button>
+          </div>
+        </div>
+
+        <p class="heat-label" id="label-api">Api mati 🧊</p>
+
+        <div class="progress" aria-label="Progres masak">
+          <div class="progress-fill" id="progres"></div>
+        </div>
+
+        <p class="pot-contents" id="isi">Panci masih kosong 🫙</p>
+      </section>
+
+      <p class="status" id="status">Pilih bahan, nyalakan kompor, lalu masak!
+        🔥</p>
+      <p class="tip">💡 Tap atau seret bahan ke panci. Butuh minimal 2
+        bahan.</p>
+
+      <details class="panduan">
+        <summary>📖 Cara campur bahan (klik untuk lihat)</summary>
+        <ol class="langkah">
+          <li>Pilih minimal <strong>2 bahan</strong>. Tap bahan atau seret
+            langsung ke panci.</li>
+          <li>Putar tombol kompor sampai api <strong>menyala</strong> (kecil,
+            sedang, atau besar).</li>
+          <li>Tekan <strong>Masak Ramuan</strong>, lalu geser jari di atas panci
+            untuk <strong>mengaduk</strong>.</li>
+          <li>Jika api besar, aduk terus supaya tidak gosong.</li>
+          <li>Setelah matang, baca penjelasan ramuanmu, lalu tekan
+            <strong>Minum!</strong></li>
+        </ol>
+        <p class="judul-kecil">Kombinasi yang bisa dicoba:</p>
+        <ul class="daftar-campuran" id="daftar-campuran"></ul>
+      </details>
+
+      <div class="ingredients-title">🌿 Bahan Ramuan</div>
+      <div class="ingredients" id="bahan-list">
+        <button class="ingredient"
+          data-bahan="temulawak">🟠<span>Temulawak</span></button>
+        <button class="ingredient"
+          data-bahan="kunyit">🟡<span>Kunyit</span></button>
+        <button class="ingredient"
+          data-bahan="jahe">🫚<span>Jahe</span></button>
+        <button class="ingredient"
+          data-bahan="madu">🍯<span>Madu</span></button>
+      </div>
+
+      <div class="actions">
+        <button id="btn-masak" class="btn btn-main" disabled>🍳 Masak
+          Ramuan</button>
+        <button id="btn-minum" class="btn btn-minum" disabled>🥤 Minum!</button>
+        <button id="btn-ulang" class="btn btn-ghost">🔄 Ulang</button>
+      </div>
+
+      <div class="message-card" id="pesan" hidden>
+        <h2 id="pesan-judul">🎉 Ramuanmu Berhasil!</h2>
+        <p id="pesan-isi"></p>
+        <div class="penjelasan" id="penjelasan"></div>
+        <p class="signature">Website ini dibuat dengan sangat penuh semangat , dari aku, untukmu </p>
+      </div>
+    </main>
+
+    <div id="confetti"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
